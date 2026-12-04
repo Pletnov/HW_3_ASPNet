@@ -1,0 +1,66 @@
+﻿@HostAddress = https://localhost:7171
+
+### Get all messages
+GET {{HostAddress}}/api/messages/
+
+### Get message by id
+GET {{HostAddress}}/api/messages/1
+Accept: application/json
+
+### Get message by from
+GET {{HostAddress}}/api/messages/from/test1@test.com
+Accept: application/json
+
+### Get message by to
+GET {{HostAddress}}/api/messages/to/test1@test.com
+Accept: application/json
+
+### Get message by delivered
+GET {{HostAddress}}/api/messages/delivered/false
+Accept: application/json
+
+
+
+
+### Post message 1
+Post {{HostAddress}}/api/messages/
+Content-Type: application/json 
+
+{
+  "From": "test1@test.com",
+  "Text": "Hello1",
+  "To": "test2@test.com"
+}
+
+### Post message 2
+Post {{HostAddress}}/api/messages/
+Content-Type: application/json 
+
+{
+  "From": "test2@test.com",
+  "Text": "Hello2",
+  "To" : "test1@test.com"
+}
+
+### Delete message 1
+Delete {{HostAddress}}/api/messages/1
+
+
+
+### Get filter by from
+GET {{HostAddress}}/api/messages/filter?from=test2@test.com
+
+### Get filter by date
+GET {{HostAddress}}/api/messages/filter?date=2026-12-04
+
+### Get filter by fron and date
+GET {{HostAddress}}/api/messages/filter?from=test2@test.com&date=2026-12-04
+
+### Get filter by text
+GET {{HostAddress}}/api/messages/filter?text=Hello
+
+### Get filter by to
+GET {{HostAddress}}/api/messages/filter?to=test1@test.com
+
+### Get filter by delivered
+GET {{HostAddress}}/api/messages/filter?delivered=false
